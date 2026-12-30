@@ -18,6 +18,16 @@ export default defineConfig({
       light: "github-light",
       dark: "one-dark-pro",
     },
+    config(md) {
+      const defaultRender = md.renderer.rules.image;
+
+      if (!defaultRender) return;
+
+      md.renderer.rules.image = (tokens, idx, options, env, self) => {
+        tokens[idx].attrSet("referrerpolicy", "no-referrer");
+        return defaultRender(tokens, idx, options, env, self);
+      };
+    },
   },
   head: [
     [
